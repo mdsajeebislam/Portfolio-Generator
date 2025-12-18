@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Portfolio Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #4361ee;
+            --secondary: #3f37c9;
+            --accent: #4cc9f0;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #06ffa5;
+            --warning: #ffbe0b;
+            --danger: #fb5607;
+            --gray: #6c757d;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: start;
+        }
+        
+        .panel {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        
+        h1 {
+            color: var(--dark);
+            margin-bottom: 25px;
+            font-size: 2.2rem;
+            text-align: center;
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.2);
+        }
+        
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .btn-danger {
+            background: var(--danger);
+        }
+        
+        .btn-danger:hover {
+            background: #e63946;
+        }
+        
+        .btn-success {
+            background: var(--success);
+            color: var(--dark);
+        }
+        
+        .btn-success:hover {
+            background: #4ade80;
+        }
+        
+        .btn-ai {
+            background: var(--warning);
+            color: var(--dark);
+            font-size: 0.9rem;
+            padding: 8px 16px;
+        }
+        
+        .btn-ai:hover {
+            background: #f77f00;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        .theme-selector {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .theme-option {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .theme-option:hover, .theme-option.active {
+            border-color: var(--dark);
+            transform: scale(1.1);
+        }
+        
+        .theme-blue { background: linear-gradient(135deg, #4361ee, #3f37c9); }
+        .theme-green { background: linear-gradient(135deg, #06ffa5, #00b4d8); }
+        .theme-purple { background: linear-gradient(135deg, #7209b7, #560bad); }
+        .theme-orange { background: linear-gradient(135deg, #ff9e00, #ff6000); }
+        
+        .project-item {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .project-title {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .delete-btn {
+            background: var(--danger);
+            color: white;
+            border: none;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .preview-container {
+            position: sticky;
+            top: 20px;
+        }
+        
+        .portfolio-preview {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .portfolio-header {
+            padding: 40px 30px;
+            text-align: center;
+            background: var(--primary);
+            color: white;
+        }
+        
+        .portfolio-name {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .portfolio-title {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        .portfolio-body {
+            padding: 30px;
+        }
+        
+        .portfolio-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e9ecef;
+        }
+        
+        .portfolio-section:last-child {
+            border-bottom: none;
+        }
+        
+        .portfolio-section h3 {
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .portfolio-section-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--accent);
+            color: var(--dark);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+        
+        .portfolio-bio {
+            line-height: 1.6;
+            color: #495057;
+        }
+        
+        .portfolio-projects {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .portfolio-project {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 4px solid var(--accent);
+            transition: all 0.3s ease;
+        }
+        
+        .portfolio-project:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .portfolio-project h4 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .portfolio-project p {
+            color: #495057;
+            line-height: 1.5;
+        }
+        
+        .portfolio-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .portfolio-skill {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            width: 70px;
+            height: 70px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .portfolio-skill:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+        }
+        
+        .portfolio-skill img {
+            max-width: 50px;
+            max-height: 50px;
+        }
+        
+        .portfolio-skill .skill-name {
+            display: none;
+        }
+        
+        .portfolio-contact {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--dark);
+        }
+        
+        .contact-icon {
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--accent);
+            color: white;
+            border-radius: 50%;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--success);
+            color: var(--dark);
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        .role-badge {
+            display: inline-block;
+            background: var(--accent);
+            color: var(--dark);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .ai-suggestion {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+            color: #856404;
+            display: none;
+        }
+        
+        .ai-suggestion.show {
+            display: block;
+        }
+        
+        /* Skills Section Styles */
+        .skills-input-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .skills-input-container input {
+            flex: 1;
+        }
+        
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .skill-tag {
+            display: inline-flex;
+            align-items: center;
+            background: var(--primary);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        .skill-tag .remove-skill {
+            margin-left: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            line-height: 1;
+        }
+        
+        .skill-tag .remove-skill:hover {
+            color: var(--light);
+        }
+        
+        /* Resume Section Styles */
+        .resume-upload {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            width: 100%;
+        }
+        
+        .resume-upload input[type=file] {
+            position: absolute;
+            opacity: 0;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+        
+        .resume-upload-label {
+            display: block;
+            padding: 12px 15px;
+            background: var(--light);
+            border: 2px dashed var(--primary);
+            border-radius: 8px;
+            text-align: center;
+            color: var(--dark);
+            transition: all 0.3s ease;
+        }
+        
+        .resume-upload:hover .resume-upload-label {
+            background: var(--accent);
+            color: var(--dark);
+        }
+        
+        .resume-preview {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .resume-preview.show {
+            display: block;
+        }
+        
+        .portfolio-resume {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .resume-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--accent);
+            color: var(--dark);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+        
+        .resume-download-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .resume-download-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 10% auto;
+            padding: 20px;
+            border: none;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 700px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .modal-title {
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .close {
+            color: var(--gray);
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .close:hover {
+            color: var(--dark);
+        }
+        
+        .modal-body {
+            max-height: 400px;
+            overflow-y: auto;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        
+        .modal-footer {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 992px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+            
+            .preview-container {
+                position: static;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .panel {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .portfolio-name {
+                font-size: 2rem;
+            }
+            
+            .portfolio-projects {
+                grid-template-columns: 1fr;
+            }
+            
+            .skills-input-container {
+                flex-direction: column;
+            }
+            
+            .portfolio-skills {
+                gap: 10px;
+            }
+            
+            .portfolio-skill {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 5% auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Input Panel -->
+        <div class="panel">
+            <h1>Professional Portfolio Generator</h1>
+            
+            <div class="theme-selector">
+                <div class="theme-option theme-blue active" data-theme="blue"></div>
+                <div class="theme-option theme-green" data-theme="green"></div>
+                <div class="theme-option theme-purple" data-theme="purple"></div>
+                <div class="theme-option theme-orange" data-theme="orange"></div>
+            </div>
+            
+            <form id="portfolio-form">
+                <!-- Resume Upload Section -->
+                <div class="form-group">
+                    <label>Resume/CV</label>
+                    <div class="resume-upload">
+                        <input type="file" id="resume" accept=".pdf,.doc,.docx">
+                        <label for="resume" class="resume-upload-label">
+                            <span>📄 Click to upload your resume</span>
+                        </label>
+                    </div>
+                    <div id="resume-preview" class="resume-preview">
+                        <span id="resume-name"></span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="e.g. Alex Johnson" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="role">Professional Role</label>
+                    <select id="role" required>
+                        <option value="">Select your role</option>
+                        <option value="Junior Software Developer">Junior Software Developer</option>
+                        <option value="Software Developer">Software Developer</option>
+                        <option value="Senior Software Developer">Senior Software Developer</option>
+                        <option value="Frontend Developer">Frontend Developer</option>
+                        <option value="Backend Developer">Backend Developer</option>
+                        <option value="Full Stack Developer">Full Stack Developer</option>
+                        <option value="Web Developer">Web Developer</option>
+                        <option value="Mobile App Developer">Mobile App Developer</option>
+                        <option value="DevOps Engineer">DevOps Engineer</option>
+                        <option value="Data Scientist">Data Scientist</option>
+                        <option value="UI/UX Designer">UI/UX Designer</option>
+                        <option value="Product Manager">Product Manager</option>
+                        <option value="Technical Lead">Technical Lead</option>
+                        <option value="Software Architect">Software Architect</option>
+                        <option value="CTO">CTO</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bio">Professional Bio</label>
+                    <textarea id="bio" placeholder="Write a brief description about yourself..." required></textarea>
+                    <button type="button" id="enhance-bio" class="btn btn-ai">✨ Enhance with AI</button>
+                    <div id="bio-suggestion" class="ai-suggestion"></div>
+                </div>
+                
+                <h2>Projects</h2>
+                <div id="projects-container">
+                    <!-- Projects will be added here dynamically -->
+                </div>
+                
+                <button type="button" id="add-project" class="btn">Add Project</button>
+                
+                <div class="form-group" style="margin-top: 30px;">
+                    <label>Technical Skills</label>
+                    <div class="skills-input-container">
+                        <input type="text" id="skill-input" placeholder="Add a skill (e.g., JavaScript, React, Node.js)" list="skills-list">
+                        <datalist id="skills-list">
+                            <option value="VS Code">
+                            <option value="MongoDB">
+                            <option value="Node.js">
+                            <option value="JavaScript">
+                            <option value="Python">
+                            <option value="React.js">
+                            <option value="CSS3">
+                            <option value="Bootstrap5">
+                            <option value="HTML5">
+                            <option value="Express.js">
+                            <option value="Angular">
+                            <option value="Vue.js">
+                            <option value="TypeScript">
+                            <option value="Git">
+                            <option value="GitHub">
+                            <option value="AWS">
+                            <option value="Docker">
+                            <option value="Kubernetes">
+                            <option value="REST APIs">
+                            <option value="GraphQL">
+                            <option value="SQL">
+                            <option value="NoSQL">
+                            <option value="PostgreSQL">
+                            <option value="MySQL">
+                            <option value="Firebase">
+                            <option value="jQuery">
+                            <option value="SASS">
+                            <option value="Webpack">
+                            <option value="Babel">
+                            <option value="Jest">
+                            <option value="Mocha">
+                            <option value="Figma">
+                            <option value="Adobe XD">
+                            <option value="Java">
+                            <option value="C++">
+                            <option value="C#">
+                            <option value="PHP">
+                            <option value="Ruby">
+                            <option value="Swift">
+                            <option value="Kotlin">
+                            <option value="Flutter">
+                            <option value="Dart">
+                            <option value="Rust">
+                            <option value="Go">
+                            <option value="Next.js">
+                            <option value="Gatsby">
+                            <option value="Redux">
+                            <option value="MongoDB">
+                            <option value="Firebase">
+                            <option value="Postman">
+                            <option value="Azure">
+                            <option value="Google Cloud">
+                            <option value="Heroku">
+                            <option value="Netlify">
+                            <option value="Vercel">
+                            <option value="Jenkins">
+                            <option value="Travis CI">
+                            <option value="CircleCI">
+                            <option value="Adobe Photoshop">
+                            <option value="Sketch">
+                            <option value="InVision">
+                            <option value="Framer">
+                            <option value="React Native">
+                            <option value="Ionic">
+                            <option value="Unity">
+                            <option value="Unreal Engine">
+                        </datalist>
+                        <button type="button" id="add-skill" class="btn">Add</button>
+                    </div>
+                    <div id="skills-container" class="skills-container">
+                        <!-- Skills will be added here dynamically -->
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="your.email@example.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone</label>
+                    <input type="tel" id="phone" placeholder="(123) 456-7890">
+                </div>
+                
+                <div class="form-group">
+                    <label for="linkedin">LinkedIn</label>
+                    <input type="text" id="linkedin" placeholder="linkedin.com/in/yourprofile">
+                </div>
+                
+                <div class="form-group">
+                    <label for="github">GitHub</label>
+                    <input type="text" id="github" placeholder="github.com/yourusername">
+                </div>
+                
+                <div class="btn-group">
+                    <button type="submit" class="btn">Generate Portfolio</button>
+                    <button type="button" id="download-btn" class="btn btn-success">Download HTML</button>
+                </div>
+            </form>
+        </div>
+        
+        <!-- Preview Panel -->
+        <div class="panel preview-container">
+            <h1>Portfolio Preview</h1>
+            <div id="portfolio-preview" class="portfolio-preview">
+                <div class="portfolio-header">
+                    <div class="portfolio-name">Your Name</div>
+                    <div class="portfolio-title">Your Title</div>
+                </div>
+                <div class="portfolio-body">
+                    <!-- Resume Section -->
+                    <div class="portfolio-section">
+                        <h3>
+                            <div class="portfolio-section-icon">📄</div>
+                            Resume
+                        </h3>
+                        <div id="portfolio-resume" class="portfolio-resume">
+                            <div class="resume-icon">📄</div>
+                            <div>
+                                <h4>Download My Resume</h4>
+                                <p>Get a comprehensive overview of my experience and qualifications</p>
+                                <button id="resume-download-btn" class="resume-download-btn">Download Resume</button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- About Me Section -->
+                    <div class="portfolio-section">
+                        <h3>
+                            <div class="portfolio-section-icon">👤</div>
+                            About Me
+                        </h3>
+                        <p class="portfolio-bio">Your professional bio will appear here...</p>
+                    </div>
+                    
+                    <!-- Projects Section -->
+                    <div class="portfolio-section">
+                        <h3>
+                            <div class="portfolio-section-icon">💼</div>
+                            Projects
+                        </h3>
+                        <div class="portfolio-projects">
+                            <div class="portfolio-project">
+                                <h4>Project Title</h4>
+                                <p>Project description will appear here...</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Skills Section -->
+                    <div class="portfolio-section">
+                        <h3>
+                            <div class="portfolio-section-icon">🛠️</div>
+                            Skills
+                        </h3>
+                        <div id="portfolio-skills" class="portfolio-skills">
+                            <!-- Skills will be added here dynamically -->
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Section -->
+                    <div class="portfolio-section">
+                        <h3>
+                            <div class="portfolio-section-icon">📞</div>
+                            Contact
+                        </h3>
+                        <div class="portfolio-contact">
+                            <div class="contact-item">
+                                <div class="contact-icon">@</div>
+                                <span>your.email@example.com</span>
+                            </div>
+                            <div class="contact-item">
+                                <div class="contact-icon">📱</div>
+                                <span>(123) 456-7890</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- HTML Preview Modal -->
+    <div id="htmlModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">Portfolio HTML Code</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body" id="htmlCode">
+                <!-- HTML code will be displayed here -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-danger" id="closeModal">Close</button>
+                <button type="button" class="btn btn-success" id="downloadFile">Download HTML File</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="notification" class="notification">
+        <span>✓</span>
+        <span id="notification-text">Portfolio generated successfully!</span>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Theme selector
+            const themeOptions = document.querySelectorAll('.theme-option');
+            const portfolioPreview = document.getElementById('portfolio-preview');
+            
+            themeOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove active class from all options
+                    themeOptions.forEach(opt => opt.classList.remove('active'));
+                    
+                    // Add active class to clicked option
+                    this.classList.add('active');
+                    
+                    // Apply theme
+                    const theme = this.getAttribute('data-theme');
+                    applyTheme(theme);
+                });
+            });
+            
+            function applyTheme(theme) {
+                const root = document.documentElement;
+                
+                switch(theme) {
+                    case 'blue':
+                        root.style.setProperty('--primary', '#4361ee');
+                        root.style.setProperty('--secondary', '#3f37c9');
+                        root.style.setProperty('--accent', '#4cc9f0');
+                        break;
+                    case 'green':
+                        root.style.setProperty('--primary', '#06ffa5');
+                        root.style.setProperty('--secondary', '#00b4d8');
+                        root.style.setProperty('--accent', '#023e8a');
+                        break;
+                    case 'purple':
+                        root.style.setProperty('--primary', '#7209b7');
+                        root.style.setProperty('--secondary', '#560bad');
+                        root.style.setProperty('--accent', '#b5179e');
+                        break;
+                    case 'orange':
+                        root.style.setProperty('--primary', '#ff9e00');
+                        root.style.setProperty('--secondary', '#ff6000');
+                        root.style.setProperty('--accent', '#ff0054');
+                        break;
+                }
+                
+                // Update preview header background
+                const portfolioHeader = document.querySelector('.portfolio-header');
+                portfolioHeader.style.background = `var(--primary)`;
+            }
+            
+            // Resume Upload
+            const resumeInput = document.getElementById('resume');
+            const resumePreview = document.getElementById('resume-preview');
+            const resumeName = document.getElementById('resume-name');
+            let resumeFile = null;
+            let resumeDataURL = null;
+            
+            resumeInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    resumeFile = file;
+                    resumeName.textContent = file.name;
+                    resumePreview.classList.add('show');
+                    
+                    // Read file as data URL
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        resumeDataURL = event.target.result;
+                        updatePreview();
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            // AI Bio Enhancement
+            const enhanceBioBtn = document.getElementById('enhance-bio');
+            const bioSuggestion = document.getElementById('bio-suggestion');
+            
+            enhanceBioBtn.addEventListener('click', function() {
+                const role = document.getElementById('role').value;
+                const name = document.getElementById('name').value;
+                
+                if (!role) {
+                    showNotification('Please select a role first');
+                    return;
+                }
+                
+                const bioTemplates = {
+                    'Junior Software Developer': `I am a passionate Junior Software Developer with a strong foundation in programming and problem-solving. Eager to apply my technical skills and grow as a developer in a collaborative environment. I'm constantly learning new technologies and best practices to build efficient, user-friendly applications.`,
+                    'Software Developer': `As a Software Developer, I specialize in creating robust, scalable software solutions. With expertise in multiple programming languages and frameworks, I transform complex requirements into clean, efficient code. I'm passionate about continuous learning and staying current with emerging technologies.`,
+                    'Senior Software Developer': `I'm a Senior Software Developer with extensive experience in architecting and leading complex software projects. My expertise spans the full development lifecycle, from initial concept to deployment and maintenance. I mentor junior developers and drive technical excellence within teams.`,
+                    'Frontend Developer': `I'm a Frontend Developer passionate about creating intuitive, responsive user interfaces. With expertise in modern JavaScript frameworks and CSS, I translate design concepts into interactive, accessible web applications that provide exceptional user experiences.`,
+                    'Backend Developer': `As a Backend Developer, I specialize in building robust server-side applications and APIs. With expertise in database design, cloud architecture, and performance optimization, I create the backbone that powers seamless digital experiences.`,
+                    'Full Stack Developer': `I'm a Full Stack Developer comfortable working across the entire technology stack. From designing user interfaces to implementing server logic and managing databases, I deliver complete web solutions that are both functional and visually appealing.`,
+                    'Web Developer': `I'm a Web Developer dedicated to creating engaging, high-performance websites and web applications. With a strong foundation in both frontend and backend technologies, I build digital experiences that meet user needs and business objectives.`,
+                    'Mobile App Developer': `I'm a Mobile App Developer specializing in creating intuitive, high-performance applications for iOS and Android. With expertise in native and cross-platform development, I transform ideas into mobile experiences that users love.`,
+                    'DevOps Engineer': `As a DevOps Engineer, I bridge the gap between development and operations. I specialize in automating processes, managing cloud infrastructure, and implementing CI/CD pipelines to accelerate delivery while maintaining system reliability and security.`,
+                    'Data Scientist': `I'm a Data Scientist passionate about extracting insights from complex data. With expertise in statistical analysis, machine learning, and data visualization, I transform raw data into actionable intelligence that drives informed decision-making.`,
+                    'UI/UX Designer': `I'm a UI/UX Designer focused on creating intuitive, engaging digital experiences. With a user-centered approach, I design interfaces that are not only visually appealing but also functional, accessible, and aligned with business goals.`,
+                    'Product Manager': `As a Product Manager, I bridge the gap between business objectives and technical implementation. I define product vision, prioritize features, and collaborate with cross-functional teams to deliver solutions that meet user needs and drive business growth.`,
+                    'Technical Lead': `I'm a Technical Lead responsible for guiding development teams and making key technical decisions. With a balance of technical expertise and leadership skills, I ensure projects are delivered successfully while maintaining high standards of code quality and system architecture.`,
+                    'Software Architect': `As a Software Architect, I design high-level structures for software systems. I create technical blueprints that balance immediate needs with long-term goals, ensuring systems are scalable, maintainable, and aligned with business objectives.`,
+                    'CTO': `As a Chief Technology Officer, I lead technology strategy and innovation. With a vision for how technology can drive business success, I oversee technical teams, set technical direction, and ensure our technology investments deliver maximum value.`
+                };
+                
+                const template = bioTemplates[role] || bioTemplates['Software Developer'];
+                
+                // Replace placeholder with actual name if available
+                const personalizedTemplate = name ? template.replace('I am', `I am ${name}`) : template;
+                
+                // Show suggestion
+                bioSuggestion.textContent = personalizedTemplate;
+                bioSuggestion.classList.add('show');
+                
+                // Auto-fill after a short delay
+                setTimeout(() => {
+                    document.getElementById('bio').value = personalizedTemplate;
+                    updatePreview();
+                }, 1000);
+            });
+            
+            // Skills Management
+            const skillInput = document.getElementById('skill-input');
+            const addSkillBtn = document.getElementById('add-skill');
+            const skillsContainer = document.getElementById('skills-container');
+            const portfolioSkillsContainer = document.getElementById('portfolio-skills');
+            const userSkills = [];
+            
+            // Add skill on button click
+            addSkillBtn.addEventListener('click', addSkill);
+            
+            // Add skill on Enter key press
+            skillInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    addSkill();
+                }
+            });
+            
+            function addSkill() {
+                const skillValue = skillInput.value.trim();
+                
+                if (skillValue && !userSkills.includes(skillValue)) {
+                    userSkills.push(skillValue);
+                    
+                    // Create skill tag
+                    const skillTag = document.createElement('div');
+                    skillTag.className = 'skill-tag';
+                    skillTag.innerHTML = `
+                        ${skillValue}
+                        <span class="remove-skill" data-skill="${skillValue}">×</span>
+                    `;
+                    
+                    // Add remove functionality
+                    const removeBtn = skillTag.querySelector('.remove-skill');
+                    removeBtn.addEventListener('click', function() {
+                        const skillToRemove = this.getAttribute('data-skill');
+                        removeSkill(skillToRemove);
+                    });
+                    
+                    skillsContainer.appendChild(skillTag);
+                    skillInput.value = '';
+                    
+                    // Update preview
+                    updateSkillsPreview();
+                }
+            }
+            
+            function removeSkill(skill) {
+                const index = userSkills.indexOf(skill);
+                if (index > -1) {
+                    userSkills.splice(index, 1);
+                    
+                    // Remove from UI
+                    const skillTags = skillsContainer.querySelectorAll('.skill-tag');
+                    skillTags.forEach(tag => {
+                        if (tag.textContent.includes(skill)) {
+                            tag.remove();
+                        }
+                    });
+                    
+                    // Update preview
+                    updateSkillsPreview();
+                }
+            }
+            
+            // Skill logos mapping
+            const skillLogos = {
+                "VS Code": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg",
+                "MongoDB": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+                "Node.js": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg",
+                "JavaScript": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
+                "Python": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
+                "React.js": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+                "CSS3": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+                "Bootstrap5": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/bootstrap/bootstrap-original.svg",
+                "HTML5": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
+                "Express.js": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
+                "Angular": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/angularjs/angularjs-original.svg",
+                "Vue.js": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg",
+                "TypeScript": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg",
+                "Git": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
+                "GitHub": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+                "AWS": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-original.svg",
+                "Docker": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
+                "Kubernetes": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg",
+                "REST APIs": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rest/rest-original.svg",
+                "GraphQL": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/graphql/graphql-plain.svg",
+                "SQL": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
+                "NoSQL": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
+                "PostgreSQL": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
+                "MySQL": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",
+                "Firebase": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg",
+                "jQuery": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jquery/jquery-original.svg",
+                "SASS": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sass/sass-original.svg",
+                "Webpack": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/webpack/webpack-original.svg",
+                "Babel": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/babel/babel-original.svg",
+                "Jest": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jest/jest-plain.svg",
+                "Mocha": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mocha/mocha-plain.svg",
+                "Figma": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg",
+                "Adobe XD": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/xd/xd-plain.svg",
+                "Java": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",
+                "C++": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg",
+                "C#": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg",
+                "PHP": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg",
+                "Ruby": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ruby/ruby-original.svg",
+                "Swift": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/swift/swift-original.svg",
+                "Kotlin": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kotlin/kotlin-original.svg",
+                "Flutter": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg",
+                "Dart": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg",
+                "Rust": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/rust/rust-plain.svg",
+                "Go": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/go/go-original.svg",
+                "Next.js": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+                "Gatsby": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/gatsby/gatsby-original.svg",
+                "Redux": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redux/redux-original.svg",
+                "Postman": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg",
+                "Azure": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg",
+                "Google Cloud": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg",
+                "Heroku": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/heroku/heroku-original.svg",
+                "Netlify": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/netlify/netlify-original.svg",
+                "Vercel": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg",
+                "Jenkins": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg",
+                "Travis CI": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/travisci/travisci-plain.svg",
+                "CircleCI": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/circleci/circleci-plain.svg",
+                "Adobe Photoshop": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/photoshop/photoshop-plain.svg",
+                "Sketch": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sketch/sketch-original.svg",
+                "InVision": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/invision/invision-original.svg",
+                "Framer": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/framer/framer-original.svg",
+                "React Native": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
+                "Ionic": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/ionic/ionic-original.svg",
+                "Unity": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unity/unity-original.svg",
+                "Unreal Engine": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/unrealengine/unrealengine-original.svg"
+            };
+            
+            function updateSkillsPreview() {
+                portfolioSkillsContainer.innerHTML = '';
+                
+                userSkills.forEach(skill => {
+                    const portfolioSkill = document.createElement('div');
+                    portfolioSkill.className = 'portfolio-skill';
+                    
+                    // Try to get the logo URL from our mapping
+                    const logoUrl = skillLogos[skill];
+                    
+                    if (logoUrl) {
+                        // Create an image element with the logo
+                        const img = document.createElement('img');
+                        img.src = logoUrl;
+                        img.alt = skill;
+                        img.title = skill;
+                        
+                        // Add error handling in case the image fails to load
+                        img.onerror = function() {
+                            // If image fails to load, show the skill name
+                            const textSpan = document.createElement('span');
+                            textSpan.className = 'skill-name';
+                            textSpan.textContent = skill;
+                            portfolioSkill.removeChild(img);
+                            portfolioSkill.appendChild(textSpan);
+                        };
+                        
+                        portfolioSkill.appendChild(img);
+                    } else {
+                        // If no logo is available, show the skill name
+                        const textSpan = document.createElement('span');
+                        textSpan.className = 'skill-name';
+                        textSpan.textContent = skill;
+                        portfolioSkill.appendChild(textSpan);
+                    }
+                    
+                    portfolioSkillsContainer.appendChild(portfolioSkill);
+                });
+            }
+            
+            // Project management
+            const projectsContainer = document.getElementById('projects-container');
+            const addProjectBtn = document.getElementById('add-project');
+            let projectCount = 0;
+            
+            addProjectBtn.addEventListener('click', function() {
+                projectCount++;
+                const projectItem = document.createElement('div');
+                projectItem.className = 'project-item';
+                projectItem.innerHTML = `
+                    <div class="project-header">
+                        <div class="project-title">Project ${projectCount}</div>
+                        <button class="delete-btn" data-index="${projectCount}">×</button>
+                    </div>
+                    <div class="form-group">
+                        <label>Project Title</label>
+                        <input type="text" class="project-title-input" placeholder="Project name">
+                    </div>
+                    <div class="form-group">
+                        <label>Project Description</label>
+                        <textarea class="project-desc-input" placeholder="Describe the project..."></textarea>
+                        <button type="button" class="enhance-project-desc btn btn-ai">✨ Enhance with AI</button>
+                        <div class="ai-suggestion"></div>
+                    </div>
+                `;
+                
+                projectsContainer.appendChild(projectItem);
+                
+                // Add delete functionality
+                const deleteBtn = projectItem.querySelector('.delete-btn');
+                deleteBtn.addEventListener('click', function() {
+                    projectItem.remove();
+                    updatePreview();
+                });
+                
+                // Add input listeners for real-time preview
+                const inputs = projectItem.querySelectorAll('input, textarea');
+                inputs.forEach(input => {
+                    input.addEventListener('input', updatePreview);
+                });
+                
+                // Add enhance button functionality
+                const enhanceBtn = projectItem.querySelector('.enhance-project-desc');
+                enhanceBtn.addEventListener('click', function() {
+                    const role = document.getElementById('role').value;
+                    if (!role) {
+                        showNotification('Please select a role first');
+                        return;
+                    }
+                    
+                    const projectDescTemplates = {
+                        'Junior Software Developer': `This project demonstrates my ability to [specific skill]. I implemented [feature] using [technology], which improved [metric]. This experience helped me grow my understanding of [concept].`,
+                        'Software Developer': `I developed this project to solve [problem]. Using [technology], I created a [solution type] that [benefit]. The project features [key features] and demonstrates my expertise in [skill area].`,
+                        'Senior Software Developer': `I led the development of this project, architecting a scalable solution to address [business need]. The system utilizes [technology] to achieve [result], improving [metric] by [percentage]. I mentored junior developers throughout the process.`,
+                        'Frontend Developer': `I designed and developed the user interface for this project using [framework]. The application features [key UI elements] and provides an intuitive user experience. I implemented [specific frontend technique] to enhance performance.`,
+                        'Backend Developer': `I built the backend infrastructure for this project using [technology]. The system handles [data/process] and serves [API endpoints]. I optimized database queries to reduce response time by [percentage].`,
+                        'Full Stack Developer': `I developed both the frontend and backend for this project. The frontend uses [frontend tech] while the backend is built with [backend tech]. The full-stack solution provides [benefit] to users.`,
+                        'Web Developer': `This web project showcases my ability to create responsive, accessible websites. I implemented [feature] using [technology] to improve user engagement. The site is optimized for performance across all devices.`,
+                        'Mobile App Developer': `I developed this mobile application for [platform] using [framework]. The app features [key functionality] and has been downloaded [number] times. I focused on creating an intuitive user interface and smooth performance.`,
+                        'DevOps Engineer': `I implemented the CI/CD pipeline for this project using [tools]. The automation reduced deployment time by [percentage] and improved system reliability. I also set up monitoring to track application performance.`,
+                        'Data Scientist': `For this project, I analyzed [data type] using [technique]. The insights led to [business outcome]. I built a [model type] that achieved [accuracy metric] and created visualizations to communicate findings.`,
+                        'UI/UX Designer': `I designed the user experience for this project, conducting user research to identify pain points. The interface I created improved [metric] by [percentage]. I used [design tool] to prototype and test the solution.`,
+                        'Product Manager': `I managed this product from concept to launch, defining the roadmap and prioritizing features based on user feedback. The product achieved [business result] and received positive reviews for [aspect].`,
+                        'Technical Lead': `I guided the technical direction of this project, making key architectural decisions. The solution we built scales to [capacity] and maintains [performance metric]. I also conducted code reviews to ensure quality.`,
+                        'Software Architect': `I designed the system architecture for this project, creating a blueprint that balances performance, scalability, and maintainability. The architecture supports [business requirement] and can handle [growth metric].`,
+                        'CTO': `I oversaw the technical strategy for this initiative, ensuring alignment with business goals. The technology we implemented [business impact] and positioned the company for [future opportunity].`
+                    };
+                    
+                    const template = projectDescTemplates[role] || projectDescTemplates['Software Developer'];
+                    const suggestionDiv = projectItem.querySelector('.ai-suggestion');
+                    suggestionDiv.textContent = template;
+                    suggestionDiv.classList.add('show');
+                    
+                    // Auto-fill after a short delay
+                    setTimeout(() => {
+                        projectItem.querySelector('.project-desc-input').value = template;
+                        updatePreview();
+                    }, 1000);
+                });
+            });
+            
+            // Form submission
+            const portfolioForm = document.getElementById('portfolio-form');
+            portfolioForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                updatePreview();
+                showNotification('Portfolio updated successfully!');
+            });
+            
+            // Modal functionality
+            const modal = document.getElementById('htmlModal');
+            const htmlCode = document.getElementById('htmlCode');
+            const downloadBtn = document.getElementById('download-btn');
+            const closeModalBtn = document.getElementById('closeModal');
+            const downloadFileBtn = document.getElementById('downloadFile');
+            
+            downloadBtn.addEventListener('click', function() {
+                // Get the HTML content
+                const portfolioHTML = document.getElementById('portfolio-preview').outerHTML;
+                
+                // Display HTML in modal
+                htmlCode.textContent = portfolioHTML;
+                modal.style.display = 'block';
+            });
+            
+            closeModalBtn.addEventListener('click', function() {
+                modal.style.display = 'none';
+            });
+            
+            downloadFileBtn.addEventListener('click', function() {
+                // Get the HTML content
+                const portfolioHTML = document.getElementById('portfolio-preview').outerHTML;
+                
+                // Create a Blob with the HTML content
+                const blob = new Blob([portfolioHTML], { type: 'text/html' });
+                
+                // Create a download link
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'portfolio.html';
+                
+                // Append to the document, click, and remove
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                
+                // Revoke the URL
+                URL.revokeObjectURL(url);
+                
+                // Close modal
+                modal.style.display = 'none';
+                
+                // Show notification
+                showNotification('Portfolio downloaded successfully!');
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', function(event) {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+            
+            // Real-time preview update
+            const formInputs = portfolioForm.querySelectorAll('input, textarea, select');
+            formInputs.forEach(input => {
+                input.addEventListener('input', updatePreview);
+            });
+            
+            function updatePreview() {
+                // Get form values
+                const name = document.getElementById('name').value || 'Your Name';
+                const role = document.getElementById('role').value || 'Your Role';
+                const bio = document.getElementById('bio').value || 'Your professional bio will appear here...';
+                const email = document.getElementById('email').value || 'your.email@example.com';
+                const phone = document.getElementById('phone').value || '(123) 456-7890';
+                const linkedin = document.getElementById('linkedin').value || '';
+                const github = document.getElementById('github').value || '';
+                
+                // Update preview
+                document.querySelector('.portfolio-name').textContent = name;
+                document.querySelector('.portfolio-title').innerHTML = role + '<span class="role-badge">PRO</span>';
+                document.querySelector('.portfolio-bio').textContent = bio;
+                
+                // Update resume download button
+                const resumeDownloadBtn = document.getElementById('resume-download-btn');
+                if (resumeDataURL) {
+                    resumeDownloadBtn.setAttribute('href', resumeDataURL);
+                    resumeDownloadBtn.setAttribute('download', resumeFile ? resumeFile.name : 'resume');
+                }
+                
+                // Update contact info
+                const contactContainer = document.querySelector('.portfolio-contact');
+                contactContainer.innerHTML = '';
+                
+                if (email) {
+                    const emailItem = document.createElement('div');
+                    emailItem.className = 'contact-item';
+                    emailItem.innerHTML = `
+                        <div class="contact-icon">@</div>
+                        <span>${email}</span>
+                    `;
+                    contactContainer.appendChild(emailItem);
+                }
+                
+                if (phone) {
+                    const phoneItem = document.createElement('div');
+                    phoneItem.className = 'contact-item';
+                    phoneItem.innerHTML = `
+                        <div class="contact-icon">📱</div>
+                        <span>${phone}</span>
+                    `;
+                    contactContainer.appendChild(phoneItem);
+                }
+                
+                if (linkedin) {
+                    const linkedinItem = document.createElement('div');
+                    linkedinItem.className = 'contact-item';
+                    linkedinItem.innerHTML = `
+                        <div class="contact-icon">in</div>
+                        <span>${linkedin}</span>
+                    `;
+                    contactContainer.appendChild(linkedinItem);
+                }
+                
+                if (github) {
+                    const githubItem = document.createElement('div');
+                    githubItem.className = 'contact-item';
+                    githubItem.innerHTML = `
+                        <div class="contact-icon">G</div>
+                        <span>${github}</span>
+                    `;
+                    contactContainer.appendChild(githubItem);
+                }
+                
+                // Update projects
+                const projectsContainer = document.querySelector('.portfolio-projects');
+                projectsContainer.innerHTML = '';
+                
+                const projectItems = document.querySelectorAll('.project-item');
+                projectItems.forEach(item => {
+                    const projectTitle = item.querySelector('.project-title-input').value;
+                    const projectDesc = item.querySelector('.project-desc-input').value;
+                    
+                    if (projectTitle || projectDesc) {
+                        const projectElement = document.createElement('div');
+                        projectElement.className = 'portfolio-project';
+                        projectElement.innerHTML = `
+                            <h4>${projectTitle || 'Untitled Project'}</h4>
+                            <p>${projectDesc || 'No description provided'}</p>
+                        `;
+                        projectsContainer.appendChild(projectElement);
+                    }
+                });
+            }
+            
+            function showNotification(message) {
+                const notification = document.getElementById('notification');
+                const notificationText = document.getElementById('notification-text');
+                
+                notificationText.textContent = message;
+                notification.classList.add('show');
+                
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            }
+            
+            // Initialize with one project
+            addProjectBtn.click();
+        });
+    </script>
+</body>
+</html>
